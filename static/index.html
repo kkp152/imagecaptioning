@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Captioning — Comparative Demo</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">◈</span>
+          <div>
+            <h1>Image Captioning</h1>
+            <p class="tagline">Comparative study — encoder–decoder captions (COCO-style demo)</p>
+          </div>
+        </div>
+        <a class="doc-link" href="#footer-note" title="See README.md in the repository">Documentation</a>
+      </header>
+
+      <main class="layout">
+        <section class="panel upload-panel">
+          <h2>1. Image</h2>
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <input type="file" id="file" accept="image/*" hidden />
+            <p class="drop-hint">Drop an image here or click to choose</p>
+            <p class="drop-sub">PNG, JPEG, WebP — processed in the browser, sent to the API</p>
+          </div>
+          <div id="preview-wrap" class="preview-wrap hidden">
+            <img id="preview" alt="Preview" />
+          </div>
+          <div class="actions">
+            <button type="button" id="btn-compare" class="btn primary" disabled>
+              Compare models (BLIP vs GIT)
+            </button>
+            <div class="row">
+              <label for="model-select">Single model</label>
+              <select id="model-select">
+                <option value="blip">BLIP</option>
+                <option value="git">GIT</option>
+              </select>
+              <button type="button" id="btn-single" class="btn" disabled>Caption</button>
+            </div>
+          </div>
+          <p id="status" class="status" role="status"></p>
+        </section>
+
+        <section class="panel results-panel">
+          <h2>2. Captions</h2>
+          <div id="out-single" class="out-block hidden">
+            <h3>Selected model</h3>
+            <p id="caption-single" class="caption"></p>
+            <button type="button" id="btn-speak-single" class="btn ghost">Read aloud</button>
+          </div>
+          <div id="out-compare" class="out-block hidden">
+            <div class="compare-grid">
+              <article>
+                <h3>BLIP</h3>
+                <p id="cap-blip" class="caption"></p>
+                <button type="button" class="btn ghost small" data-target="blip">Read</button>
+              </article>
+              <article>
+                <h3>GIT</h3>
+                <p id="cap-git" class="caption"></p>
+                <button type="button" class="btn ghost small" data-target="git">Read</button>
+              </article>
+            </div>
+          </div>
+          <p class="footnote">
+            First run downloads pretrained weights (~1–2 GB total). CPU is supported; GPU speeds up inference.
+          </p>
+        </section>
+      </main>
+
+      <footer id="footer-note" class="footer">
+        <p>
+          PyTorch modules in <code>src/models/</code> implement VGG19 / ResNet + LSTM/GRU (NIC-style) for training;
+          this UI uses pretrained BLIP and GIT for instant captions without local COCO training.
+        </p>
+      </footer>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
